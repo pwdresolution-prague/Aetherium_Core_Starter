@@ -22,7 +22,11 @@
     "@zxcvbn-ts/language-common": "^3.0.4",
     "@zxcvbn-ts/language-en": "^3.0.2",
     "lucide": "^1.45.0",
+    "microinvoice": "^2.0.2",
     "papaparse": "^5.7.0",
+    "pdfkit": "^0.20.2",
+    "pdfmake": "^0.3.11",
+    "qrcode": "^1.5.4",
     "xlsx": "https://cdn.sheetjs.com/xlsx-latest/xlsx-latest.tgz"
   },
   "devDependencies": {

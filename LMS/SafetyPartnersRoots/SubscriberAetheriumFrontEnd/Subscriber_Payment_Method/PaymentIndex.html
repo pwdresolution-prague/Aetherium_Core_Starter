@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/x-icon" href="/SPL.png">
 <link rel="stylesheet" href="../Subscriber_Payment_Method/Stylepayment.css">
+<link rel="stylesheet" href="./StripePayment.css">
 <title> Aetherium Core — Shrnutí registrace</title>
 </head>
 <body>
@@ -53,6 +54,14 @@
     <section class="PaymentSection" id="paymentSummaryId">
         <p class="PaymentLoading">Načítám údaje o registraci</p>
 
+    <h3 class="platebníÚdaje">Platební údaje</h3>
+    <p class="PaymentFormHint">…</p>
+
+    <div class="paymentElement" id="paymentElementId">…</div>         <!-- MOUNT POINT pro Stripe -->
+
+    <p id="paymentErrorId"></p>
+    <p id="paymentStatusId"></p>
+
     </section>
 
     <!--TODO: Naplní PaymentSubscriber.js - kalkulace ceny podle počtu importovaných studentů -->
@@ -64,26 +73,8 @@
 
 
 
+
 <div class="GapTwo"></div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -101,21 +92,12 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- LOGIKA: Pouze FormToPaySubscriber.js — ostatní moduly zde nejsou potřeba -->
 <script type="module" src="../JS/SummaryLogic/SummarySmoothScroll.js"></script>
 <script type="module" src="../Subscriber_Payment_Method/JS/PaymentSubscriber.js"></script>
+<script type="module" src="./StripePayment.js"></script>
+<script type="module" src="./StripeAPI.js"></script>
+
 
 
 

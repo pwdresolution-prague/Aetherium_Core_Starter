@@ -1,106 +1,92 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
-<meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Safety Partners - E-learning managment system">
-<meta property="og:title" content="Absolvujte kurz, Kompletujte test, Certifikát platný">
-<meta property="og:description" content="Certifikáty Generované AI v PDF">
-<meta property="og:image" content=""><!--TODO: Doplnit adresu webu-->
-<meta property="og:url" content=""><!--TODO: DOplnit adresu webu-->
-<meta property="og:type" content="website">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' blob:; worker-src 'self' blob:;">
-<link rel="icon" type="image/x-icon" href="/LMS/SafetyPartnersRoots/SPL.png">
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Safety Partners - E-learning management system">
+  <meta property="og:title" content="Aetherium Core – Přihlášení studenta">
+  <meta property="og:description" content="Certifikáty generované AI v PDF">
+  <meta property="og:type" content="website">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline' blob: https://cdn.jsdelivr.net; worker-src 'self' blob:;">
+  <link rel="icon" type="image/x-icon" href="../../SPL.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Koulen&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="../CSS/LoginStyle.css">
-<title>AetheriumCore - Starter - SignUp / Login</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../CSS/LoginStyle.css">
+  <title>Aetherium Core – Přihlášení / Registrace</title>
 </head>
 <body>
 
-<div class="Main_menu">
-  <h2>AETHERIUM CORE - STARTER</h2>
-  <div class="Logo-Row">
-  <img src="../../../AetheriumIcon.svg" alt="Logo" class="Logo">
-  <h4>Student Login Environment</h4>
+  <header class="Main_menu">
+    <div class="Logo-Row">
+      <img src="../../AetheriumIcon.svg" alt="Aetherium logo" class="Logo" onerror="this.style.display='none'">
+      <div class="Header-Text">
+        <h2>Aetherium Core - Starter</h2>
+        <h4>Login Environment</h4>
+      </div>
+    </div>
+  </header>
+
+  <main class="WelcomeContainer">
+    <p class="Welcome-Subtitle">Přihlášení do LMS pro studenty</p>
+    <div class="Welcome-Buttons">
+      <button id="openLogIn" type="button">Přihlášení</button>
+      <button id="openSignUp" type="button">Registrace</button>
+    </div>
+  </main>
+
+  <!-- Modal: Login / SignUp -->
+  <div class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="login-modal-backdrop" id="modalBackdrop"></div>
+    <div class="login-modal-content">
+      <button type="button" class="close-modal" id="closeModal" aria-label="Zavřít">&times;</button>
+      <h3 id="modalTitle" class="modal-title">Přihlášení studenta</h3>
+
+      <div class="login-tabs" role="tablist">
+        <button id="tabLogin" type="button" role="tab" class="active" aria-selected="true">Přihlášení</button>
+        <button id="tabSignup" type="button" role="tab" aria-selected="false">Registrace</button>
+      </div>
+
+      <div id="formMessage" class="form-message" role="status" aria-live="polite" hidden></div>
+
+      <form class="login-form active" id="loginForm" autocomplete="on">
+        <label class="sr-only" for="loginEmailInput">E-mail</label>
+        <input type="email" placeholder="E-mail" required id="loginEmailInput" name="email" autocomplete="username">
+        <label class="sr-only" for="loginPasswordInput">Heslo</label>
+        <input type="password" placeholder="Heslo" required id="loginPasswordInput" name="password" autocomplete="current-password">
+        <button type="submit" id="loginSubmitBtn">Přihlásit</button>
+      </form>
+
+      <form class="login-form" id="signupForm" autocomplete="on">
+        <label class="sr-only" for="signupPhoneInput">Telefonní číslo</label>
+        <input type="tel" placeholder="Telefonní číslo (+420…)" required id="signupPhoneInput" name="phone" autocomplete="tel">
+        <label class="sr-only" for="signupNameInput">Jméno a příjmení</label>
+        <input type="text" placeholder="Jméno a příjmení" required id="signupNameInput" name="name" autocomplete="name">
+        <label class="sr-only" for="tokenInput">Firemní token</label>
+        <input type="text" name="token" placeholder="Firemní token (volitelné)" id="tokenInput" autocomplete="off">
+        <label class="sr-only" for="signupEmailInput">E-mail</label>
+        <input type="email" placeholder="E-mail" required id="signupEmailInput" name="email" autocomplete="email">
+        <label class="sr-only" for="signupPasswordInput">Heslo</label>
+        <input type="password" placeholder="Heslo (min. 8 znaků)" required id="signupPasswordInput" name="password" autocomplete="new-password" minlength="8">
+        <label class="sr-only" for="signupPasswordAgainInput">Potvrzení hesla</label>
+        <input type="password" placeholder="Potvrzení hesla" required id="signupPasswordAgainInput" name="password_confirm" autocomplete="new-password" minlength="8">
+        <button type="submit" id="signupSubmitBtn">Registrovat</button>
+      </form>
+    </div>
   </div>
 
-
-<!--TODO: Hlavní logo-->
-<div class="WelcomeContainer">
-    <img src="/AetheriumCore.png" alt="Logo" class="LogoLogin">
-    <div class="Welcome-Buttons">
-        <button id="openSignUp" type="button">Registrace</button>
-        <button id="openLogIn" type="button">Přihlášení</button>
-    </div>
-</div>
-
-<!--TODO: MODAL okno Registracea přihlášení-->
-<div class="login-modal" id="loginModal">
-    <div class="login-modal-content">
-        <span class="close-modal" id="closeModal">&times;</span>
-
-
-<div class="login-tabs">
-    <button id="tabSignup" type="button">SignUp</button>
-    <button id="tabLogin" class="active" type="button">Login</button>
-</div>
-
-<form class="login-form active" id="loginForm">
-    <input type="email" placeholder="email" required id="loginEmailInput">
-    <input type="password" placeholder="Heslo" required id="loginPasswordInput">
-    <button type="submit">Přihlásit</button>
-</form>
-
-<form class="login-form" id="signupForm">
-    <input type="tel" placeholder="Telefonní číslo" required id="signupPhoneInput">
-    <input type="text" placeholder="Jméno" id="signupNameInput">
-    <input type="text" name="token" placeholder="Zadejte firemní token" id="tokenInput">
-    <input type="email" placeholder="Email (Volitelné)" id="signupEmailInput">
-    <input type="password" placeholder="Heslo" required id="signupPasswordInput" autocomplete="current-password">
-    <input type="password" placeholder="Potvrzení hesla" required id="signupPasswordAgainInput" autocomplete="current-password">
-    <button type="submit">Registrovat</button>
-</form>
-    </div>
-</div>
+  <footer class="ContainerLogin">
+    <p class="PatičkaLogin">Aetherium Core 2026 · PWD Resolution Praha</p>
+  </footer>
 
 
 
 
-
-
-
-<!--TODO: Patička-->
-  <div class="ContainerLogin">
-    <h3 class="PatičkaLogin">Aetherium Core 2026 by PWD Resolution</h3>
-    </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script src="../JS/LoginScript.js"></script>
-<script type="module" src="/StudentLogin/JS/SupabaseConnectEnv.js"></script>
-<script type="module" src="/utils/security.client.js"></script>
-<script type="module" src="/SafetyPartnersRoots/StudentLogin/JS/TokenGenerator.js"></script>
-<script type="module" src="/StudentLogin/JS/Sanitize.js"></script>
-
-
-
-
+  <!-- Relativní cesty vůči LogInAetherium/HTML/ -->
+  <script src="../JS/LoginScript.js" defer></script>
+  <script type="module" src="../JS/SupabaseConnectEnv.js"></script>
+  <script type="module" src="../JS/Sanitize.js"></script>
 </body>
 </html>

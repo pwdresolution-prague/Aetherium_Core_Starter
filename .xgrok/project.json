@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "setup": "integrated",
+  "languages": [
+    "JavaScript/TypeScript"
+  ],
+  "stacks": [
+    "Node.js"
+  ],
+  "markers": [
+    "package.json"
+  ],
+  "packageName": "lms",
+  "suggestedRun": "npm run dev",
+  "createdAt": "2026-12-12T04:28:10.980Z",
+  "tool": "xgrok"
+}

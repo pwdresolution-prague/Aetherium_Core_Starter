@@ -1,44 +1,35 @@
-alert("JS naběhl, je spuštěn")
-console.log('ENV Test:', import.meta.env)
+/**
+ * Supabase klient pro Student Login
+ * Vyžaduje Vite env: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
+ */
+import { createClient } from "@supabase/supabase-js";
 
-//TODO: PŘIPOJENÍ K SUPABASE A ULOŽENÍ PROMĚNÝCH DO ENV SOUBORU....
-import { createClient } from '@supabase/supabase-js'
+const supabaseUrl = import.meta.env?.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env?.VITE_SUPABASE_ANON_KEY;
 
+if (!supabaseUrl || !supabaseAnonKey) {
+  console.error(
+    "[SupabaseConnectEnv] Chybí VITE_SUPABASE_URL nebo VITE_SUPABASE_ANON_KEY. Zkontroluj .env a Vite konfiguraci."
+  );
+}
 
-//TODO: Vite verze připojení Envu
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+export const supabase = createClient(supabaseUrl || "", supabaseAnonKey || "");
 
-//TODO: Test připojení 
-console.log("Test Url", import.meta.env.VITE_SUPABASE_URL)
-console.log("Test anonkey", import.meta.env.VITE_SUPABASE_ANON_KEY)
-
-
-
-//TODO: Node verze připojení Envu s poznámkou že node nepřečte diakritiku takže je potřeba relativní cesta DOM/UTF-8
-//const supabaseUrl = process.env.SUPABASE_URL
-//const supabaseAnonKey = process.env.SUPABASE_ANON_KEY
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
-
-import.meta.env.VITE_SUPABASE_URL
-import.meta.env.VITE_SUPABASE_ANON_KEY
-
-
-async function testConnection(){
-    const { data, error } = await supabase.from('profiles').select('*').limit(1)
-    console.log("Test ověření připojení")
-
-
-    if(error){
-        console.error('Chyba Připojení', error.message)
-        } else{
-            console.log('Správné připojení', data)
-        }
+/** Volitelný diagnostický test (bez alertu) */
+export async function testConnection() {
+  try {
+    const { data, error } = await supabase.from("profiles").select("id").limit(1);
+    if (error) {
+      console.error("[Supabase] Chyba připojení:", error.message);
+      return false;
     }
-testConnection()
+    console.log("[Supabase] Připojení OK", data);
+    return true;
+  } catch (err) {
+    console.error("[Supabase] Výjimka při testu:", err);
+    return false;
+  }
+}
 
-
-
-
-
+// V dev režimu lze odkomentovat:
+// if (import.meta.env?.DEV) testConnection();

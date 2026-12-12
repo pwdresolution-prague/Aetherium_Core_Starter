@@ -17,7 +17,7 @@ Pokud `docker ps` hlásí "permission denied" (Linux):
 ```bash
 sudo usermod -aG docker $USER
 # pak se odhlaste a znovu přihlaste
-```
+
 
 Doporučená rozšíření ve VS Code: **Docker** (ms-azuretools.vscode-docker), **Supabase** (volitelně), **Remote - Containers** (volitelně).
 
