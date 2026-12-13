@@ -10,3 +10,249 @@ body {
   max-width: 100%;
   max-height: 100%;
 }
+
+
+/* ============================================================
+   Payment Modal — Vanilla CSS (přepsáno z Lovable Tailwind)
+   Barvy: #001428 / #003d80 / #5f89bc + #f75c1f
+   Fonty: Oswald + Lekton
+   ============================================================ */
+
+.PaymentModal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.PaymentModal[hidden] {
+    display: none;
+}
+
+.PaymentModalBackdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 20, 40, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.PaymentModalContent {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(247, 92, 31, 0.4);
+    overflow: hidden;
+    animation: modalIn 0.2s ease-out;
+}
+
+@keyframes modalIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.PaymentModalHeader {
+    background: linear-gradient(160deg, #001428 0%, #5f89bc 30%, #003d80 60%, #5f89bc 80%, #001428 100%);
+    color: #fff;
+    padding: 1.4rem 1.6rem 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.PaymentModalTitle {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    font-size: 1.65rem;
+    letter-spacing: 0.06rem;
+    margin: 0;
+}
+
+.PaymentModalAmount {
+    font-family: 'Lekton', monospace;
+    color: #f75c1f;
+    letter-spacing: 0.12rem;
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+}
+
+.PaymentModalClose {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.2rem;
+    opacity: 0.85;
+}
+.PaymentModalClose:hover { opacity: 1; }
+
+.PaymentModalBody,
+.PaymentModalSuccess {
+    padding: 1.4rem 1.6rem 1.6rem;
+}
+
+.PaymentModalHint {
+    font-family: 'Lekton', monospace;
+    font-size: 0.85rem;
+    color: #555;
+    margin: 0 0 0.9rem;
+    letter-spacing: 0.04rem;
+}
+
+/* Methods grid */
+.PaymentMethods {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 1.2rem;
+}
+
+.PaymentMethod {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #e0e6ef;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s, background 0.15s;
+}
+.PaymentMethod:hover {
+    border-color: #5f89bc;
+}
+.PaymentMethod.is-active {
+    border-color: #f75c1f;
+    background: rgba(247, 92, 31, 0.06);
+}
+
+.PaymentMethodIcon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.02rem;
+}
+.PaymentMethodIcon.card   { background: #003d80; color: #fff; }
+.PaymentMethodIcon.gpay   { background: #fff; color: #222; border: 1px solid #ddd; }
+.PaymentMethodIcon.apple  { background: #111; color: #fff; }
+.PaymentMethodIcon.paypal { background: #0070ba; color: #fff; }
+
+.PaymentMethodText { min-width: 0; }
+.PaymentMethodLabel {
+    display: block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.03rem;
+    color: #001428;
+}
+.PaymentMethodHint {
+    display: block;
+    font-family: 'Lekton', monospace;
+    font-size: 0.72rem;
+    color: #777;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Stripe mount point */
+.PaymentElementBox {
+    margin-bottom: 1rem;
+}
+.PaymentElementMount {
+    min-height: 120px;
+    border: 1px solid #e0e6ef;
+    border-radius: 8px;
+    background: #f8f9fb;
+    padding: 1rem;
+}
+.PaymentElementPlaceholder {
+    font-family: 'Lekton', monospace;
+    color: #888;
+    font-size: 0.9rem;
+    margin: 0;
+    text-align: center;
+}
+
+.PaymentError {
+    color: #b00020;
+    font-size: 0.85rem;
+    margin: 0.4rem 0;
+    min-height: 1.1em;
+}
+.PaymentStatus {
+    color: #003d80;
+    font-size: 0.85rem;
+    margin: 0.2rem 0 0.6rem;
+    min-height: 1.1em;
+}
+
+.ModalPayButton {
+    width: 100%;
+    margin-top: 0.4rem;
+}
+.ModalPayButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.PaymentSecureNote {
+    text-align: center;
+    font-family: 'Lekton', monospace;
+    font-size: 0.72rem;
+    color: #888;
+    margin: 0.8rem 0 0;
+}
+
+/* Success state */
+.PaymentModalSuccess {
+    text-align: center;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+.PaymentModalSuccessIcon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 0.8rem;
+    background: #f75c1f;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+.PaymentModalSuccessText {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.35rem;
+    letter-spacing: 0.04rem;
+    color: #001428;
+    margin: 0 0 0.3rem;
+}
+.PaymentModalSuccessHint {
+    font-family: 'Lekton', monospace;
+    color: #666;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 540px) {
+    .PaymentMethods { grid-template-columns: 1fr; }
+    .PaymentModalContent { margin: 0.5rem; }
+}
