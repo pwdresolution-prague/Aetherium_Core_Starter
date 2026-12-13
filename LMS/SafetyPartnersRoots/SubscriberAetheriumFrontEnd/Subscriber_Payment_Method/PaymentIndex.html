@@ -49,26 +49,86 @@
     </aside>
 
 
-<!--  =====================================================================
-  PAYMENT MODAL (Lovable návrh)
-      =====================================================================
--->
+<!--TODO:  ============================================================
 
-<div class="PaymentModal" id="PaymentModal" hidden aria-hidden="true">
+  PAYMENT(PLATEBNÍ BRÁNA) MODAL (Lovable návrh) REDEVELOPING BY CLAUDE I
+
+  =====================================================================
+-->
+<div id="paymentModal" class="PaymentModal" hidden aria-hidden="true">
     <div class="PaymentModalBackdrop" data-close></div>
-    <div class="PaymentModalContent" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle"></div>
+    <div class="PaymentModalContent" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
         <div class="PaymentModalHeader">
+            <div>
+                <h3 id="paymentModalTitle" class="PaymentModalTitle">Platební údaje</h3>
+                <p class="PaymentModalAmount" id="paymentModalAmount">K úhradě …</p>
             </div>
-                <h3 class="PaymentModalTitle" id="paymentModalTitle">Platební údaje</h3>
-                <p class="PaymentModalAmount" id="paymentModalAmount">K úhradě</p>
+            <button type="button" class="PaymentModalClose" data-close aria-label="Zavřít">×</button>
+        </div>
+
+        <!-- Success state -->
+        <div id="paymentModalSuccess" class="PaymentModalSuccess" hidden>
+            <div class="PaymentModalSuccessIcon"></div>
+            <p class="PaymentModalSuccessText">Platba byla úspěšně přijata.</p>
+            <p class="PaymentModalSuccessHint">Děkujeme. Registrace bude dokončena.</p>
+        </div>
+
+        <!-- Main form -->
+        <div id="paymentModalBody" class="PaymentModalBody">
+            <p class="PaymentModalHint">Vyberte způsob platby</p>
+
+            <div class="PaymentMethods" id="paymentMethods">
+                <button type="button" class="PaymentMethod is-active" data-method="card">
+                    <span class="PaymentMethodIcon card">CARD</span>
+                    <span class="PaymentMethodText">
+                        <span class="PaymentMethodLabel">Karta</span>
+                        <span class="PaymentMethodHint">Visa, Mastercard — přes Stripe</span>
+                    </span>
+                </button>
+                <button type="button" class="PaymentMethod" data-method="gpay">
+                    <span class="PaymentMethodIcon gpay">G Pay</span>
+                    <span class="PaymentMethodText">
+                        <span class="PaymentMethodLabel">Google Pay</span>
+                        <span class="PaymentMethodHint">Rychlá platba z Google účtu</span>
+                    </span>
+                </button>
+                <button type="button" class="PaymentMethod" data-method="applepay">
+                    <span class="PaymentMethodIcon apple">Pay</span>
+                    <span class="PaymentMethodText">
+                        <span class="PaymentMethodLabel">Apple Pay</span>
+                        <span class="PaymentMethodHint">Safari / iPhone / Mac</span>
+                    </span>
+                </button>
+                <button type="button" class="PaymentMethod" data-method="paypal">
+                    <span class="PaymentMethodIcon paypal">PayPal</span>
+                    <span class="PaymentMethodText">
+                        <span class="PaymentMethodLabel">PayPal</span>
+                        <span class="PaymentMethodHint">Přihlášení do PayPal účtu</span>
+                    </span>
+                </button>
             </div>
-        <button type="button" class="PaymentModalClose" data-close aria-label="Zavřít">x</button>
+
+            <!-- MOUNT POINT pro Stripe Payment Element / Express Checkout -->
+            <div class="PaymentElementBox">
+                <div id="paymentElementId" class="PaymentElementMount">
+                    <!-- Sem se mountne Stripe Elements (Appearance API) -->
+                    <p class="PaymentElementPlaceholder" id="paymentElementPlaceholder">
+                        Načítám platební formulář…
+                    </p>
+                </div>
+            </div>
+
+            <p id="paymentErrorId" class="PaymentError"></p>
+            <p id="paymentStatusId" class="PaymentStatus"></p>
+
+            <button type="button" class="PaymentPayButton ModalPayButton" id="modalPayButton">
+                Zaplatit →
+            </button>
+            <p class="PaymentSecureNote">🔒 Zabezpečeno přes Stripe. Údaje o kartě neukládáme.</p>
+        </div>
     </div>
-<!-- Success state -->
-    <div class="PaymentModalSuccess" id="paymentModalSuccess" hidden>
-        <div class="PaymentModalSuccessIcon"></div>
-        <
-    </div>
+</div>
+
 
 
 
