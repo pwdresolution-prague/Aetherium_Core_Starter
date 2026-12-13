@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Safety Partners - Aetherium Core - Shrnutí registrace">
+<meta name="description" content="Safety Partners - Aetherium Core - Platba">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/x-icon" href="/SPL.png">
-<link rel="stylesheet" href="../Subscriber_Payment_Method/Stylepayment.css">
-<link rel="stylesheet" href="./StripePayment.css">
-<title> Aetherium Core — Shrnutí registrace</title>
+<link rel="stylesheet" href="./Stylepayment.css">
+<link rel="stylesheet" href="./PaymentModal.css">
+<title>Aetherium Core — Platba</title>
 </head>
 <body>
 
@@ -25,37 +25,46 @@
 </div>
 
 <div class="Gap"></div>
-<!-- COMMENT: Levý panel — progress indikátor kroků registrace -->
-    <aside class="SummarySteps">
-        <div class="StepItem StepDone">
-            <span class="StepIcon">✓</span>
-            <span class="StepLabel">Firemní údaje</span>
-        </div>
-        <div class="StepConnector"></div>
-        <div class="StepItem StepDone">
-            <span class="StepIcon">✓</span>
-            <span class="StepLabel">Ověření telefonu</span>
-        </div>
-        <div class="StepConnector"></div>
-        <div class="StepItem StepDone">
-            <span class="StepIcon">✓</span>
-            <span class="StepLabel">Shrnutí</span>
-        </div>
-        <div class="StepConnector"></div>
-        <div class="StepItem StepActive">
-            <span class="StepIcon">4</span>
-            <span class="StepLabel">Platba</span>
-        </div>
-    </aside>
 
+<aside class="SummarySteps">
+    <div class="StepItem StepDone">
+        <span class="StepIcon">✓</span>
+        <span class="StepLabel">Firemní údaje</span>
+    </div>
+    <div class="StepConnector"></div>
+    <div class="StepItem StepDone">
+        <span class="StepIcon">✓</span>
+        <span class="StepLabel">Ověření telefonu</span>
+    </div>
+    <div class="StepConnector"></div>
+    <div class="StepItem StepDone">
+        <span class="StepIcon">✓</span>
+        <span class="StepLabel">Shrnutí</span>
+    </div>
+    <div class="StepConnector"></div>
+    <div class="StepItem StepActive">
+        <span class="StepIcon">4</span>
+        <span class="StepLabel">Platba</span>
+    </div>
+</aside>
 
-<!--TODO:  ============================================================
+<main class="PaymentMain">
+    <section class="PaymentSection" id="paymentSummaryId">
+        <p class="PaymentLoading">Načítám údaje o registraci…</p>
+    </section>
 
-  PAYMENT(PLATEBNÍ BRÁNA) MODALOVÉ OKNO (Lovable návrh) REDEVELOPING BY CLAUDE IN LMS PROJECT
-  =====================================================================
-  ===========================================================================================
-  =====================================================================
--->
+    <section class="PaymentSection" id="pricingBreakdownId"></section>
+</main>
+
+<div class="GapTwo"></div>
+
+<footer class="Patička">
+    <p class="Author">&copy; 2026 PWD Resolution — Všechna práva vyhrazena.</p>
+</footer>
+
+<!-- ============================================================
+     PAYMENT MODAL (přepsáno z Lovable)
+     ============================================================ -->
 <div id="paymentModal" class="PaymentModal" hidden aria-hidden="true">
     <div class="PaymentModalBackdrop" data-close></div>
     <div class="PaymentModalContent" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
@@ -74,7 +83,7 @@
             <p class="PaymentModalSuccessHint">Děkujeme. Registrace bude dokončena.</p>
         </div>
 
-        <!-- HLAVNÍ FORMULÁŘ -->
+        <!-- Main form -->
         <div id="paymentModalBody" class="PaymentModalBody">
             <p class="PaymentModalHint">Vyberte způsob platby</p>
 
@@ -129,27 +138,6 @@
         </div>
     </div>
 </div>
-
-<!--TODO: PROSTOR PRO NOVÉ FUNKCE
-======================================================================
-======================================================================
--->
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <div class="GapTwo"></div>
 
 

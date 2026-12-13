@@ -84,25 +84,17 @@ function renderPricingBreakdown(order) {
 
 
 function bindPayButton(order) {
-    const btn = document.getElementById('payButtonId')
-    btn?.addEventListener('click', async () => {
-        btn.disabled = true                         // ochrana proti dvojkliku
-        try {
-            const students = getImport()?.valid ?? []
-            const { registrationApi } = await import('./RegistrationApi.js')
-            const res = await registrationApi.confirmOrder(getOrderId(), students)
+    const btn = document.getElementById('payButtonId');
+    if (!btn) return;
 
-            // Server je zdroj pravdy: pokud se liší od zobrazené částky, platbu nepouštíme
-            if (res.total_minor !== order.total) {
-                throw new Error('Částka se po přepočtu na serveru liší. Zkontrolujte shrnutí.')
-            }
-            setPendingOrder({ ...order, createdAt: new Date().toISOString() })
-            window.location.assign(res.payment_url)
-        } catch (e) {
-            btn.disabled = false
-            alert(e.message)   // později nahradit hláškou v UI
+    btn.addEventListener('click', () => {
+        // Místo redirectu otevřeme modal
+        if (window.AetheriumPayment?.open) {
+            window.AetheriumPayment.open(order);
+        } else {
+            console.error('AetheriumPayment není načteno');
         }
-    })
+    });
 }
 
 
