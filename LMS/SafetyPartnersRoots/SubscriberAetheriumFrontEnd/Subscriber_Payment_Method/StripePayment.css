@@ -42,7 +42,7 @@ body {
 .PaymentModalContent {
     position: relative;
     width: 100%;
-    max-width: 520px;
+    max-width: 550px;
     background: #fff;
     border-radius: 12px;
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
