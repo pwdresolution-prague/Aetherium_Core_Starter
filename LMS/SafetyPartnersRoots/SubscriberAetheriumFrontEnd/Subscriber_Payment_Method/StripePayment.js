@@ -1,28 +1,16 @@
 // ============================================================
-// StripePayment.js — Vanilla JS modal + method selection
-// Přepsáno z Lovable PaymentModal.tsx
-//
-// Úkoly:
-// 1) Otevřít / zavřít modal
-// 2) Výběr metody (card / gpay / applepay / paypal)
-// 3) Aktualizovat částku a tlačítko
-// 4) Připravit mount point pro Stripe Elements
-// 5) (TODO) reálné napojení na PaymentIntent + Appearance API
+// StripePayment.js — napojení modalu na Express Checkout
 // ============================================================
 
-const METHODS = {
-    card:     { label: 'Karta',      hint: 'Visa, Mastercard — přes Stripe' },
-    gpay:     { label: 'Google Pay', hint: 'Rychlá platba z Google účtu' },
-    applepay: { label: 'Apple Pay',  hint: 'Safari / iPhone / Mac' },
-    paypal:   { label: 'PayPal',     hint: 'Přihlášení do PayPal účtu' },
-};
+import { registrationApi } from './JS/RegistrationApi.js';
+import { mountExpressCheckout, confirmPayment, unmountElements } from './StripeAPI.js';
+import { getImport, getOrderId } from '../JS/Shared/AetheriumClientStore.js';
 
-let currentMethod = 'card';
 let currentOrder = null;
 let isProcessing = false;
+let clientSecret = null;
 
-function $(sel, root = document) { return root.querySelector(sel); }
-function $$(sel, root = document) { return Array.from(root.querySelectorAll(sel)); }
+function $(sel) { return document.querySelector(sel); }
 
 function formatMoney(minor) {
     return new Intl.NumberFormat('cs-CZ', { style: 'currency', currency: 'CZK' }).format(minor / 100);
@@ -30,8 +18,8 @@ function formatMoney(minor) {
 
 function openPaymentModal(order) {
     currentOrder = order;
-    currentMethod = 'card';
     isProcessing = false;
+    clientSecret = null;
 
     const modal = $('#paymentModal');
     if (!modal) return;
@@ -40,25 +28,16 @@ function openPaymentModal(order) {
     $('#modalPayButton').textContent = `Zaplatit ${formatMoney(order.total)} →`;
     $('#modalPayButton').disabled = false;
 
-    // Reset states
     $('#paymentModalSuccess').hidden = true;
     $('#paymentModalBody').hidden = false;
     $('#paymentErrorId').textContent = '';
     $('#paymentStatusId').textContent = '';
 
-    // Reset method selection
-    $$('.PaymentMethod').forEach(btn => {
-        btn.classList.toggle('is-active', btn.dataset.method === 'card');
-    });
-
-    updatePlaceholder();
-
     modal.hidden = false;
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    // Focus close button for a11y
-    setTimeout(() => $('.PaymentModalClose')?.focus(), 50);
+    preparePayment(order);
 }
 
 function closePaymentModal() {
@@ -67,95 +46,113 @@ function closePaymentModal() {
     modal.hidden = true;
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    isProcessing = false;
+    unmountElements();
 }
 
-function updatePlaceholder() {
-    const ph = $('#paymentElementPlaceholder');
-    if (!ph) return;
-    if (currentMethod === 'card') {
-        ph.textContent = 'Zde se zobrazí Stripe Payment Element (karta).';
-    } else {
-        ph.textContent = `Po kliknutí se otevře okno ${METHODS[currentMethod].label}.`;
+async function preparePayment(order) {
+    const statusEl = $('#paymentStatusId');
+    const errorEl = $('#paymentErrorId');
+    try {
+        statusEl.textContent = 'Připravuji platební metody…';
+
+        const students = getImport()?.valid ?? [];
+        const res = await registrationApi.confirmOrder(getOrderId(), students);
+
+        if (!res.client_secret) {
+            throw new Error('Backend nevrátil client_secret. Uprav Edge funkci.');
+        }
+        clientSecret = res.client_secret;
+
+        await mountExpressCheckout(clientSecret);
+        statusEl.textContent = '';
+    } catch (err) {
+        errorEl.textContent = err.message || 'Nepodařilo se připravit platbu.';
+        statusEl.textContent = '';
+        console.error(err);
     }
-}
-
-function setProcessing(on) {
-    isProcessing = on;
-    const btn = $('#modalPayButton');
-    if (btn) {
-        btn.disabled = on;
-        btn.textContent = on ? 'Zpracovávám…' : `Zaplatit ${formatMoney(currentOrder?.total ?? 0)} →`;
-    }
-}
-
-function showSuccess() {
-    $('#paymentModalBody').hidden = true;
-    $('#paymentModalSuccess').hidden = false;
 }
 
 async function handlePay() {
-    if (isProcessing || !currentOrder) return;
-
-    setProcessing(true);
-    $('#paymentErrorId').textContent = '';
-    $('#paymentStatusId').textContent = 'Připravuji platbu…';
+    if (isProcessing || !clientSecret) return;
+    isProcessing = true;
+    const btn = $('#modalPayButton');
+    btn.disabled = true;
+    btn.textContent = 'Zpracovávám…';
 
     try {
-        // ============================================================
-        // TODO: reálné napojení
-        // 1. Zavolat registrationApi.confirmOrder(...) → získat client_secret
-        // 2. Inicializovat Stripe + Elements s Appearance API
-        // 3. Mountnout Payment Element / Express Checkout Element do #paymentElementId
-        // 4. Zavolat stripe.confirmPayment() nebo confirmCardPayment()
-        // ============================================================
-
-        // Demo simulace (odstranit po napojení)
-        await new Promise(r => setTimeout(r, 900));
-        showSuccess();
-
-        // Po úspěchu můžete přesměrovat nebo zavřít modal
-        // setTimeout(closePaymentModal, 1800);
-
+        await confirmPayment(window.location.origin + '/payment-return.html');
     } catch (err) {
         $('#paymentErrorId').textContent = err.message || 'Platba se nezdařila.';
-        setProcessing(false);
+        btn.disabled = false;
+        btn.textContent = `Zaplatit ${formatMoney(currentOrder.total)} →`;
+        isProcessing = false;
     }
 }
 
-function bindModal() {
-    const modal = $('#paymentModal');
-    if (!modal) return;
+//LOGIKA: Přepínání platební metody, mezi poskytovateli, platební brány tzn. Karta,Gpay,ApplePay,Paypal...
 
-    // Close
-    modal.addEventListener('click', (e) => {
-        if (e.target.closest('[data-close]')) closePaymentModal();
-    });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.hidden) closePaymentModal();
-    });
+function bindPaymentMethods() {
+    const buttons =  docuement.querrySelectorAll('.PaymentMethod')
+    const expressMount = document.getElementById('.expressCheckoutElement')
+    const paymentMount = document.getElementById('paymentElementId')
+    const divider = document.querySelector('.PaymentDivider')
 
-    // Method selection
-    $$('.PaymentMethod').forEach(btn => {
+    if (!buttons.length) return
+
+    function showForMethod(method) {
+        //Výchozí pozice: vše schovat
+        if (expressMount) expressMount.style.display = 'none'
+        if (paymentMount) paymentMount.style.display = 'none'
+        if (divider) divider.style.display = 'none'
+
+        if (method === 'card') {
+            //Zobrazena pouze karta
+            if (paymentMount) paymentMount.style.display = 'block'
+        } else {
+            //GPay / AplePay / PayPal - Express Checkout
+            if (expressMount) expressMount.style.display = 'block'
+        }
+    }
+
+    buttons.forEach(btn => {
         btn.addEventListener('click', () => {
-            currentMethod = btn.dataset.method;
-            $$('.PaymentMethod').forEach(b => b.classList.toggle('is-active', b === btn));
-            updatePlaceholder();
-            // TODO: přepnout / znovu mountnout Stripe Element podle metody
-        });
-    });
+            buttons.forEach(b => b.classList.remove('is-active'))
 
-    // Pay button
-    $('#modalPayButton')?.addEventListener('click', handlePay);
+            const method = btn.dataset.method //STATUS: card / apple / Google / Paypal
+            showForMethod(method)
+
+        })
+    })
+
+        //STATUS: Výchozí stav při otevření modalu (karta je active)
+        showForMethod('card')
+
 }
 
-// Expose for PaymentSubscriber.js
-window.AetheriumPayment = {
-    open: openPaymentModal,
-    close: closePaymentModal,
-};
 
-// Auto-bind when DOM ready
+
+function bindModal() {
+  const modal = $('#paymentModal');
+  if (!modal) return;
+
+  modal.addEventListener('click', (e) => {
+    if (e.target.closest('[data-close]')) closePaymentModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.hidden) closePaymentModal();
+  });
+
+  $('#modalPayButton')?.addEventListener('click', handlePay);
+
+  // ← přidej tento řádek
+  bindPaymentMethods();
+}
+
+
+
+window.AetheriumPayment = { open: openPaymentModal, close: closePaymentModal };
+
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', bindModal);
 } else {

@@ -1,0 +1,17 @@
+# supabase/config.toml – výřez pro platební Edge Functions
+# Přidej (nebo uprav) tyto bloky na konec svého supabase/config.toml.
+# verify_jwt = false zajistí, že se nastavení nezapne zpět ani při deployi
+# bez přepínače --no-verify-jwt.
+#
+# registration-order: volá ji nepřihlášený uživatel z registračního formuláře.
+# stripe-webhook:     volá ji Stripe, který žádný Supabase JWT neposílá.
+
+[functions.registration-order]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/registration-order/index.ts"
+
+[functions.stripe-webhook]
+enabled = true
+verify_jwt = false
+entrypoint = "./functions/stripe-webhook/index.ts"

@@ -4,14 +4,15 @@
 
 //Sekce Payment - Samostatná část LMS
 
-// Poslední článek řetězce Formulář → Shrnutí → Import → Platba. V tomhle
+//LOGIKA: Poslední článek řetězce Formulář → Shrnutí → Import → Platba. V tomhle
 // bodě se z "podržených" surových dat (registrace + platní studenti z
 // importu) poprvé počítá  objektivní hodnoty — konkrétní částka k úhradě.
 
 import { buildCheckoutSnapshot } from '../../JS/Shared/CheckoutModel.js'
 import { formatMoney } from '../../JS/Shared/PricingRules.js'
-import { getImport, getOrderId, setPendingOrder } from '../../JS/Shared/AetheriumClientStore.js'
+import { getImport, getOrderId, getRegistration } from '../../JS/Shared/AetheriumClientStore.js'
 import { el, kvRows } from '../../JS/Shared/Dom.js'
+
 
 //LOGIKA: Veškeré chyby vždy vedou zpět ke shrnutí čili Summary.html
 
@@ -81,21 +82,34 @@ function renderPricingBreakdown(order) {
     `
 }
 
-
+const CHECKOUT_KEY = 'aetherium.checkout'
 
 function bindPayButton(order) {
-    const btn = document.getElementById('payButtonId');
-    if (!btn) return;
-
-    btn.addEventListener('click', () => {
-        // Místo redirectu otevřeme modal
-        if (window.AetheriumPayment?.open) {
-            window.AetheriumPayment.open(order);
-        } else {
-            console.error('AetheriumPayment není načteno');
-        }
-    });
+  const btn = document.getElementById('payButtonId')
+  if (!btn) return
+  btn.addEventListener('click', () => {
+    const company = getRegistration()
+    const students = (getImport()?.valid ?? []).map((s) => ({
+      firstName: s.firstName,
+      lastName: s.lastName,
+      email: s.email,
+    }))
+    if (!company || students.length === 0) {
+      showBlockingError('Chybí registrace nebo studenti')
+      return
+    }
+    sessionStorage.setItem(CHECKOUT_KEY, JSON.stringify({
+      t: Date.now(),
+      values: company,
+      students,
+      orderId: getOrderId() ?? null,
+      totalPreview: order.total,
+    }))
+    window.location.href = './PaymentFrontendStripe/payment-modal.html'
+  })
 }
+
+
 
 
 

@@ -4,14 +4,20 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Safety Partners - Aetherium Core - Platba">
+<meta name="description" content="Safety Partners - E-learning managment system">
+<meta property="og:title" content="Absolvujte kurz, Kompletujte test, Certifikát platný">
+<meta property="og:description" content="Certifikáty Generované AI v PDF">
+<meta property="og:image" content=""><!--TODO: Doplnit adresu webu-->
+<meta property="og:url" content=""><!--TODO: Doplnit adresu webu-->
+<meta property="og:type" content="website">
+<!-- <meta http-equiv="Content-Security-Policy" content="script-src 'self';"> -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Lekton:wght@400;700&display=swap" rel="stylesheet">
-<link rel="icon" type="image/x-icon" href="/SPL.png">
+
+<link rel="icon" type="image/x-icon" href="../../SPL.png">
 <link rel="stylesheet" href="./Stylepayment.css">
-<link rel="stylesheet" href="./StripePayment.css">
 <title>Aetherium Core — Platba</title>
 </head>
 <body>
@@ -62,108 +68,10 @@
     <p class="Author">&copy; 2026 PWD Resolution — Všechna práva vyhrazena.</p>
 </footer>
 
-<!-- ============================================================
-     PAYMENT MODAL (přepsáno z Lovable)
-     ============================================================ -->
-<div id="paymentModal" class="PaymentModal" hidden aria-hidden="true">
-    <div class="PaymentModalBackdrop" data-close></div>
-    <div class="PaymentModalContent" role="dialog" aria-modal="true" aria-labelledby="paymentModalTitle">
-        <div class="PaymentModalHeader">
-            <div>
-                <h3 id="paymentModalTitle" class="PaymentModalTitle">Platební údaje</h3>
-                <p class="PaymentModalAmount" id="paymentModalAmount">K úhradě …</p>
-            </div>
-            <button type="button" class="PaymentModalClose" data-close aria-label="Zavřít">×</button>
-        </div>
 
-        <!-- Success state -->
-        <div id="paymentModalSuccess" class="PaymentModalSuccess" hidden>
-            <div class="PaymentModalSuccessIcon"></div>
-            <p class="PaymentModalSuccessText">Platba byla úspěšně přijata.</p>
-            <p class="PaymentModalSuccessHint">Děkujeme. Registrace bude dokončena.</p>
-        </div>
-
-        <!-- Main form -->
-        <div id="paymentModalBody" class="PaymentModalBody">
-            <p class="PaymentModalHint">Vyberte způsob platby</p>
-
-            <div class="PaymentMethods" id="paymentMethods">
-                <button type="button" class="PaymentMethod is-active" data-method="card">
-                    <span class="PaymentMethodIcon card">CARD</span>
-                    <span class="PaymentMethodText">
-                        <span class="PaymentMethodLabel">Karta</span>
-                        <span class="PaymentMethodHint">Visa, Mastercard — přes Stripe</span>
-                    </span>
-                </button>
-                <button type="button" class="PaymentMethod" data-method="gpay">
-                    <span class="PaymentMethodIcon gpay">G Pay</span>
-                    <span class="PaymentMethodText">
-                        <span class="PaymentMethodLabel">Google Pay</span>
-                        <span class="PaymentMethodHint">Rychlá platba z Google účtu</span>
-                    </span>
-                </button>
-                <button type="button" class="PaymentMethod" data-method="applepay">
-                    <span class="PaymentMethodIcon apple">Pay</span>
-                    <span class="PaymentMethodText">
-                        <span class="PaymentMethodLabel">Apple Pay</span>
-                        <span class="PaymentMethodHint">Safari / iPhone / Mac</span>
-                    </span>
-                </button>
-                <button type="button" class="PaymentMethod" data-method="paypal">
-                    <span class="PaymentMethodIcon paypal">PayPal</span>
-                    <span class="PaymentMethodText">
-                        <span class="PaymentMethodLabel">PayPal</span>
-                        <span class="PaymentMethodHint">Přihlášení do PayPal účtu</span>
-                    </span>
-                </button>
-            </div>
-
-            <!-- MOUNT POINT pro Stripe Payment Element / Express Checkout -->
-            <div class="PaymentElementBox">
-                <div id="paymentElementId" class="PaymentElementMount">
-                    <!-- Sem se mountne Stripe Elements (Appearance API) -->
-                    <p class="PaymentElementPlaceholder" id="paymentElementPlaceholder">
-                        Načítám platební formulář…
-                    </p>
-                </div>
-            </div>
-
-            <p id="paymentErrorId" class="PaymentError"></p>
-            <p id="paymentStatusId" class="PaymentStatus"></p>
-
-            <button type="button" class="PaymentPayButton ModalPayButton" id="modalPayButton">
-                Zaplatit →
-            </button>
-            <p class="PaymentSecureNote">🔒 Zabezpečeno přes Stripe. Údaje o kartě neukládáme.</p>
-        </div>
-    </div>
-</div>
-<div class="GapTwo"></div>
-
-
-
-<footer class="Patička">
-    <p class="Author">&copy; 2026 PWD Resolution — Všechna práva vyhrazena.</p>
-</footer>
-
-
-
-
-
-
-
-
-<!-- LOGIKA: Pouze FormToPaySubscriber.js — ostatní moduly zde nejsou potřeba -->
+<!--STATUS: Skripty ================================================================= -->
 <script type="module" src="../JS/SummaryLogic/SummarySmoothScroll.js"></script>
 <script type="module" src="../Subscriber_Payment_Method/JS/PaymentSubscriber.js"></script>
-<script type="module" src="./StripePayment.js"></script>
-<script type="module" src="./StripeAPI.js"></script>
-
-
-
-
-
-
 
 </body>
 </html>

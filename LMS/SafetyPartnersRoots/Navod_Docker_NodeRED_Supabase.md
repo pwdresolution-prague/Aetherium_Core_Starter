@@ -251,3 +251,33 @@ npx supabase stop               # Supabase dolů
 | Port 54322/54321 obsazený | `npx supabase stop`, případně změňte porty v `supabase/config.toml`. |
 | Po restartu zmizely flow | Chybí volume `nodered_data`. |
 | `permission denied` u Dockeru | `sudo usermod -aG docker $USER` a nové přihlášení. |
+
+
+NODERED SPUŠTĚNÍ
+
+ ss -ltnp | grep 1880
+
+ kill 2724
+ ss -ltnp | grep 1880
+ set -a; source .nodered.env; set +a
+
+
+"TODO",
+        "FIXME",
+        "BUG",
+        "COMMENT",
+        "SECURITY",
+        "LOGIKA",
+        "TEST",
+        "GDPR",
+        "MFA/OTP",
+        "SUPABASE",
+        "STRIPE"
+        "CHATBOT",
+        "BACKEND",
+        "FRONTEND",
+        "API",
+        "ADMIN",
+        "SUBSCRIBER",
+        "CLIENT"
+        "STUDENT",
