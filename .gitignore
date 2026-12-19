@@ -48,3 +48,4 @@ node_modules/
 .env.*
 *.bak
 .DS_Store
+supabase.zip
